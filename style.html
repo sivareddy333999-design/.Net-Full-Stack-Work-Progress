@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration Form</title>
+
+    <style>
+
+        /* 1. UNIVERSAL SELECTOR */
+        * {
+            margin: 2;
+            padding: 2;
+            box-sizing: border-box;
+        }
+
+        /* 2. ELEMENT SELECTOR */
+        body {
+            font-family: italic, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #ede9fe);
+            padding: 30px 15px;
+            color: lab(62.38% 33.13 58.22);
+        }
+
+        h1 {
+            text-align: center;
+            color: hsl(119, 83%, 53%);
+            margin-bottom: 10px;
+        }
+
+        fieldset {
+            border: 4px solid hsl(213, 87%, 15%);
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            color: #9d0a7f;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 5px;
+        }
+
+        /* 3. CLASS SELECTOR */
+        .container {
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            background-color: rgb(33, 129, 146);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0f0f0f;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: italic;
+            margin-bottom: 8px;
+        }
+
+        .choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .choice {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .choice span {
+            font-size: 14px;
+        }
+
+        /* 4. ID SELECTOR */
+        #name {
+            border-left: 4px solid blue;
+        }
+
+        /* 5. GROUPING SELECTOR */
+        input, textarea, select {
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        /* 6. DESCENDANT COMBINATOR */
+        form input {
+            transition: 0.3s;
+        }
+
+        /* 7. CHILD COMBINATOR */
+        form > fieldset {
+            background-color: #ffffff;
+        }
+
+        /* 8. ADJACENT SIBLING */
+        .form-group > label + input {
+            margin-top: 2px;
+        }
+
+        /* 9. GENERAL SIBLING */
+        .choice input:checked ~ span {
+            color: blue;
+            font-weight: bold;
+        }
+
+        /* 10. ATTRIBUTE SELECTORS */
+
+        input[type] {
+            accent-color: #2563eb;
+        }
+
+        input[type="text"] {
+            background-color: #f8fafc;
+        }
+
+        input[type="email"] {
+            border-left: 4px solid purple;
+        }
+
+        input[type="tel"] {
+            border-left: 4px solid teal;
+        }
+
+        input[placeholder] {
+            letter-spacing: 0.3px;
+        }
+
+        input[required] {
+            background-color: #f8fafc;
+        }
+
+        input[accept$=".pdf"] {
+            border: 1px dashed gray;
+        }
+
+        input[name="role"] {
+            cursor: pointer;
+        }
+
+        /* COMMON INPUT STYLING */
+
+        input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="submit"]):not([type="reset"]):not([type="file"]),
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        /* 11. PSEUDO CLASS SELECTORS */
+
+        input:hover, textarea:hover, select:hover {
+            border-color: blue;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: blue;
+            box-shadow: 0 0 5px #93c5fd;
+        }
+
+        input:checked {
+            accent-color: blue;
+        }
+
+        .form-group:first-child {
+            margin-top: 5px;
+        }
+
+        .choice:last-child {
+            margin-right: 0;
+        }
+
+        fieldset:nth-of-type(2) {
+            background-color: #f8fbff;
+        }
+
+        /* 12. PSEUDO ELEMENT SELECTORS */
+
+        legend::before {
+            content: "✦ ";
+            color: orange;
+        }
+
+        h1::after {
+            content: " ✨";
+        }
+
+        h1::first-letter {
+            color: purple;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        /* RANGE */
+        .range-group input[type="range"] {
+            width: 100%;
+            margin: 8px 0 15px;
+            cursor: pointer;
+        }
+
+        /* BUTTONS */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        input[type="submit"] {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        input[type="reset"] {
+            background-color: #e2e8f0;
+            color: black;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #1d4ed8;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #cbd5e1;
+        }
+
+        /* 13. RESPONSIVE DESIGN */
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 18px;
+            }
+
+            .choices {
+                flex-direction: column;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- INLINE CSS -->
+        <h1 style="letter-spacing: 1px;">
+            Student Registration Form
+        </h1>
+
+        <p style="text-align:center; color:gray; margin-bottom:25px;">
+            Enter Your Details Carefully
+        </p>
+
+        <form action="#" method="post">
+
+            <fieldset>
+
+                <legend>Personal Information</legend>
+
+                <div class="form-group">
+                    <label for="name">Your Name:</label>
+                    <input type="text" id="name" name="username"
+                        placeholder="Enter your name"
+                        required minlength="3">
+                </div>
+
+                <div class="form-group">
+                    <label for="father">Father Name:</label>
+                    <input type="text" id="father"
+                        name="fathername"
+                        placeholder="Enter father's name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email"
+                        name="email"
+                        placeholder="example@gmail.com"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth:</label>
+                    <input type="date" id="dob"
+                        name="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number:</label>
+                    <input type="tel" id="mobile"
+                        name="mobile"
+                        pattern="[6-9][0-9]{9}"
+                        maxlength="10"
+                        placeholder="Enter 10-digit mobile number"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="father-mobile">Father Number:</label>
+                    <input type="tel" id="father-mobile"
+                        name="father-mobile"
+                        pattern="[6-9][0-9]{9}"
+                        maxlength="10"
+                        placeholder="Enter father's mobile number">
+                </div>
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>Professional Information</legend>
+
+                <div class="form-group">
+
+                    <label>Select Role:</label>
+
+                    <div class="choices">
+
+                        <label class="choice">
+                            <input type="radio" name="role"
+                                value="frontend" required>
+                            <span>Front End</span>
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="role"
+                                value="backend">
+                            <span>Back End</span>
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="role"
+                                value="fullstack">
+                            <span>Full Stack</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="address">Location:</label>
+
+                    <textarea id="address" name="address"
+                        rows="3"
+                        placeholder="Enter your location"></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="location">Choose Location:</label>
+
+                    <select id="location" name="location" required>
+
+                        <option value="">Choose Location</option>
+                        <option value="hyderabad">Hyderabad</option>
+                        <option value="bengaluru">Bengaluru</option>
+                        <option value="maharashtra">Maharashtra</option>
+                        <option value="vijayawada">Vijayawada</option>
+                        <option value="delhi">Delhi</option>
+
+                    </select>
+
+                </div>
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>Skills & Languages</legend>
+
+                <div class="form-group">
+
+                    <label>Language Proficiency:</label>
+
+                    <div class="range-group">
+
+                        <label for="english">English</label>
+                        <input type="range" id="english"
+                            name="english" value="90">
+
+                        <label for="telugu">Telugu</label>
+                        <input type="range" id="telugu"
+                            name="telugu" value="70">
+
+                        <label for="hindi">Hindi</label>
+                        <input type="range" id="hindi"
+                            name="hindi" value="100">
+
+                        <label for="kannada">Kannada</label>
+                        <input type="range" id="kannada"
+                            name="kannada" value="80">
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Technical Skills:</label>
+
+                    <div class="choices">
+
+                        <label class="choice">
+                            <input type="checkbox"
+                                name="skills" value=".NET">
+                            <span>.NET</span>
+                        </label>
+
+                        <label class="choice">
+                            <input type="checkbox"
+                                name="skills" value="SAP">
+                            <span>SAP</span>
+                        </label>
+
+                        <label class="choice">
+                            <input type="checkbox"
+                                name="skills" value="Angular">
+                            <span>Angular</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="resume">Resume:</label>
+
+                    <input type="file" id="resume"
+                        name="resume"
+                        accept=".pdf,.doc,.docx">
+
+                </div>
+
+            </fieldset>
+
+            <div class="button-group">
+
+                <input type="submit" value="Submit Registration">
+
+                <input type="reset" value="Reset Form">
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
