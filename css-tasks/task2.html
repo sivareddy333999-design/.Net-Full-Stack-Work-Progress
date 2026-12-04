@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Information</title>
+
+    <style>
+
+        /* 1. Universal Selector */
+        * {
+            margin: 80;
+            padding: 10;
+            box-sizing: border-box;
+        }
+
+        /* 2. Element Selector */
+        p {
+            color: #9d1616;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        /* Body Styling */
+        body {
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif, sans-serif;
+            background-color: #72b6c5;
+            padding: 30px;
+        }
+
+        /* 3. ID Selector */
+        #main-heading {
+            color: white;
+            background-color: #10c40d;
+            text-align: center;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        /* 4. Class Selector */
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+            background-color: rgb(159, 144, 144);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .highlight {
+            color: #313863;
+            font-weight: bold;
+        }
+
+        /* 5. Grouping Selector */
+        h1, h2 {
+            font-family: Arial, sans-serif;
+        }
+
+        /* 6. Descendant Selector */
+        div p {
+            font-size: 18px;
+        }
+
+        /* 7. Child Selector */
+        div > p {
+            border-left: 4px solid #087f8c;
+            padding-left: 10px;
+        }
+
+        /* 8. Adjacent Sibling Selector */
+        h2 + p {
+            color: #4e11a2;
+            font-weight: lucida;
+        }
+
+        /* 9. General Sibling Selector */
+        h2 ~ p {
+            letter-spacing: 0.6px;
+        }
+
+        /* Course List */
+        .course-list {
+            padding: 20px;
+            background-color: #e6eaef;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .course-list li {
+            padding: 8px;
+        }
+
+        /* 10. Attribute Selector */
+        input[type="text"] {
+            border: 2px solid #10875b;
+            background-color: #f0ffff;
+        }
+
+        input[type="email"] {
+            border: 2px solid #3498db;
+        }
+
+        /* 11. Pseudo-class Selectors */
+
+        /* Hover */
+        button:hover {
+            background-color: #173b67;
+            color: white;
+            cursor: pointer;
+        }
+
+        a:hover {
+            color: #e67e22;
+            text-decoration: underline;
+        }
+
+        /* Focus */
+        input:focus {
+            outline: 3px solid rgba(9, 32, 48, 0.25);
+            border-color: #173b67;
+        }
+
+        /* First Child */
+        .course-list li:first-child {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Last Child */
+        .course-list li:last-child {
+            color: purple;
+            font-weight: bold;
+        }
+
+        /* Nth Child */
+        .course-list li:nth-child(even) {
+            background-color: #ffe8cc;
+        }
+        .course-list li:nth-child(3){
+            color:#ff0000;
+        }
+
+        /* Registration Form */
+        .registration-form {
+            margin-top: 20px;
+        }
+
+        .registration-form input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 6px;
+        }
+
+        /* Button */
+        button {
+            background-color: #087f8c;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+    
+
+        /* 12. Pseudo-elements */
+
+        /* First Letter */
+        .description::first-letter {
+            font-size: 50px;
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        /* First Line */
+        .description::first-line {
+            color: #173b67;
+            font-weight: bold;
+        }
+
+        /* Before */
+        .course-heading::before {
+            content: "📘 ";
+        }
+
+        /* After */
+        .course-heading::after {
+            content: " ✓";
+            color: green;
+        }
+
+        /* Student Details */
+        .student-details {
+            background-color: #2b557e;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: gray;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Course Heading -->
+    <h1 id="main-heading">COURSE INFORMATION</h1>
+
+    <div class="container">
+
+        <!-- Course Description -->
+        <h2 class="course-heading">About Our Courses</h2>
+
+        <p class="description">
+            Welcome to our technical learning platform.
+            We provide practical training to help students
+            improve their programming and development skills.
+        </p>
+
+        <p>
+            Our courses focus on practical knowledge,
+            real-time projects and career development.
+        </p>
+
+        <p class="highlight">
+            Learn skills and build your future!
+        </p>
+
+        <!-- Course List -->
+        <h2 class="course-heading">Available Courses</h2>
+
+        <div class="course-list">
+
+            <ul>
+                <li>HTML and CSS</li>
+                <li>Java Programming</li>
+                <li>Python Programming</li>
+                <li>JavaScript</li>
+                <li>.NET Full Stack Development</li>
+            </ul>
+
+        </div>
+
+        <!-- Student Details -->
+        <h2 class="course-heading">Student Details</h2>
+
+        <div class="student-details">
+
+            <p>Name: Ch Siva Sankar Reddy</p>
+
+            <p>Department: Computer Science</p>
+
+            <p>Qualification: B.Tech</p>
+
+            <p>Year: Final Year</p>
+
+        </div>
+
+        <!-- Registration Form -->
+        <h2 class="course-heading">Course Registration</h2>
+
+        <div class="registration-form">
+
+            <form action="#">
+
+                <input type="text"
+                       placeholder="Enter Student Name">
+
+                <input type="email"
+                       placeholder="Enter Email Address">
+
+                <input type="text"
+                       placeholder="Enter Course Name">
+
+                <button type="submit">
+                    Register Now
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <footer>
+            <p>Course Information page</p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
