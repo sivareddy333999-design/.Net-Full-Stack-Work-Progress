@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chimala Siva Sankar Reddy | Aspiring Software Developer</title>
+  <meta name="description" content="Portfolio of Chimala Siva Sankar Reddy, B.Tech IoT student, Python developer and technology explorer from Podili, Andhra Pradesh.">
+  <meta name="theme-color" content="#080B1A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       VIDEO BACKGROUND (fixed layer behind the whole page)
+       ===================================================== -->
+  <div class="bg" aria-hidden="true">
+    <!-- Full-page looping video background (muted, audio removed from the file).
+         The still image shows while the video loads or if autoplay is blocked. -->
+    <div class="bg__photo"></div>
+    <video class="bg__video" autoplay muted loop playsinline preload="auto" poster="images/background.jpg" tabindex="-1">
+      <source src="bg.mp4" type="video/mp4">
+    </video>
+    <div class="bg__tint"></div>
+    <div class="bg__vignette"></div>
+  </div>
+
+  <!-- Hidden checkbox powers the CSS-only mobile menu -->
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+
+  <!-- =====================================================
+       NAVBAR
+       ===================================================== -->
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a href="#home" class="logo" aria-label="Siva - back to top">SIVA<span>.</span></a>
+
+      <label for="nav-toggle" class="burger" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =====================================================
+         1. HOME / HERO
+         ===================================================== -->
+    <section id="home" class="hero">
+      <div class="container hero__grid">
+
+        <div class="hero__text">
+          <p class="hero__hello anim-fade" style="--d:.3s">HELLO, I'M</p>
+
+          <h1 class="hero__name" aria-label="Chimala Siva Sankar Reddy">
+            <span class="line"><span class="line__inner" style="--d:.6s">CHIMALA</span></span>
+            <span class="line"><span class="line__inner" style="--d:.78s">SIVA SANKAR</span></span>
+            <span class="line"><span class="line__inner" style="--d:.96s">REDDY</span></span>
+          </h1>
+
+          <!-- Rotating designation: four stacked lines fading in turn -->
+          <div class="hero__role anim-fade" style="--d:1.25s" aria-label="Aspiring Software Developer, Python Developer, IoT Enthusiast, Technology Explorer">
+            <span class="role role--1">Aspiring Software Developer</span>
+            <span class="role role--2">Python Developer</span>
+            <span class="role role--3">IoT Enthusiast</span>
+            <span class="role role--4">Technology Explorer</span>
+          </div>
+
+          <p class="hero__desc anim-fade" style="--d:1.55s">
+            B.Tech IoT student who enjoys building practical applications in Python and exploring
+            cloud and emerging technologies. Aiming to become a skilled software developer
+            who ships innovative solutions.
+          </p>
+
+          <div class="hero__buttons">
+            <a href="resume.pdf" download class="btn btn--primary anim-pop" style="--d:1.8s">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+              Download Resume
+            </a>
+            <a href="#projects" class="btn btn--ghost anim-pop" style="--d:1.95s">View Projects</a>
+          </div>
+
+          <ul class="socials anim-fade" style="--d:2.15s" aria-label="Social links">
+            <!-- TODO: replace the GitHub link with your own profile URL -->
+            <li><a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub (placeholder - add your profile URL)">
+              <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>
+            </a></li>
+            <li><a href="https://www.linkedin.com/in/ch-siva-sankar-6b6039354" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-1 1.84-2.07 3.78-2.07 4.04 0 4.79 2.66 4.79 6.12V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg>
+            </a></li>
+            <li><a href="mailto:sivareddy333999@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1.5 2.2v.3l7.5 5.2 7.5-5.2v-.3z"/></svg>
+            </a></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="profile">
+            <span class="profile__glow"></span>
+            <span class="profile__ring profile__ring--1"></span>
+            <span class="profile__ring profile__ring--2"></span>
+            <span class="profile__ring profile__ring--3"></span>
+            <div class="profile__photo">
+              <img src="images/profile.jpg" alt="Portrait of Chimala Siva Sankar Reddy" width="413" height="413">
+            </div>
+
+            <!-- Floating decorative chips -->
+            <span class="chip chip--1">&lt;/&gt; Python</span>
+            <span class="chip chip--2">IoT</span>
+            <span class="chip chip--3">AI / ML</span>
+            <span class="chip chip--4">SAP ABAP</span>
+            <span class="dot dot--1"></span>
+            <span class="dot dot--2"></span>
+            <span class="dot dot--3"></span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll to About section"><span></span></a>
+    </section>
+
+    <!-- =====================================================
+         2. ABOUT ME
+         ===================================================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Who I am</p>
+          <h2 class="section__title">About <span class="grad-text">Me</span></h2>
+        </header>
+
+        <div class="about__grid">
+          <div class="about__media reveal">
+            <div class="about__frame">
+              <span class="about__spin"></span>
+              <img src="images/profile.jpg" alt="Chimala Siva Sankar Reddy" loading="lazy" width="413" height="413">
+            </div>
+            <p class="about__loc">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12zm0-9a3 3 0 110-6 3 3 0 010 6z"/></svg>
+              Podili, Andhra Pradesh, India
+            </p>
+          </div>
+
+          <div class="about__content">
+            <p class="about__lead reveal">
+              I'm a passionate <strong>B.Tech IoT student</strong> interested in software development,
+              programming, cloud technologies and emerging technologies. I enjoy developing practical
+              applications and solving real-world problems through code.
+            </p>
+
+            <div class="cards-2">
+              <article class="card info-card reveal">
+                <h3>Education</h3>
+                <p class="info-card__big">B.Tech &ndash; Internet of Things</p>
+                <p>Seshadri Rao Gudlavalleru Engineering College</p>
+                <p class="muted">2023 &ndash; 2027 &nbsp;&bull;&nbsp; CGPA 7.8</p>
+              </article>
+
+              <article class="card info-card reveal">
+                <h3>Career Objective</h3>
+                <p>To become a skilled software developer and contribute to innovative technology solutions.</p>
+              </article>
+
+              <article class="card info-card reveal">
+                <h3>Interests</h3>
+                <ul class="tags">
+                  <li>Programming</li>
+                  <li>Software Development</li>
+                  <li>IoT</li>
+                  <li>Cloud Computing</li>
+                  <li>AI / ML</li>
+                </ul>
+              </article>
+
+              <article class="card info-card reveal">
+                <h3>Academic Record</h3>
+                <ul class="timeline">
+                  <li><strong>B.Tech IoT</strong> <span>2023&ndash;2027 &middot; CGPA 7.8</span></li>
+                  <li><strong>Intermediate (MPC)</strong> <span>2021&ndash;2023 &middot; 93.9%</span></li>
+                  <li><strong>Class X</strong> <span>2020&ndash;2021 &middot; 100%</span></li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. SKILLS  (real logos loaded from public icon CDNs)
+         ===================================================== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">What I work with</p>
+          <h2 class="section__title">Technical <span class="grad-text">Skills</span></h2>
+        </header>
+
+        <div class="skills__grid">
+
+          <article class="card skill-card reveal">
+            <div class="skill-card__icon">&lt;/&gt;</div>
+            <h3>Programming Languages</h3>
+            <p class="skill-card__label">Core programming &amp; web basics</p>
+            <ul class="skill-list">
+              <li><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo" width="30" height="30" loading="lazy"> Python</li>
+              <li><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C logo" width="30" height="30" loading="lazy"> C</li>
+              <li><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java logo" width="30" height="30" loading="lazy"> Java</li>
+              <li><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5 logo" width="30" height="30" loading="lazy"> HTML</li>
+              <li><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3 logo" width="30" height="30" loading="lazy"> CSS</li>
+            </ul>
+            <span class="skill-card__bar"></span>
+          </article>
+
+          <article class="card skill-card reveal">
+            <div class="skill-card__icon">DB</div>
+            <h3>Database Technologies</h3>
+            <p class="skill-card__label">Data storage &amp; querying</p>
+            <ul class="skill-list">
+              <li><b class="si">SQL</b> SQL</li>
+              <li><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="SQL Server logo" width="30" height="30" loading="lazy"> SQL Server Management Studio</li>
+            </ul>
+            <span class="skill-card__bar"></span>
+          </article>
+
+          <article class="card skill-card reveal">
+            <div class="skill-card__icon">SAP</div>
+            <h3>Enterprise Technologies</h3>
+            <p class="skill-card__label">SAP Certified &ndash; ABAP Cloud</p>
+            <ul class="skill-list">
+              <li><img class="logo-img" src="https://cdn.simpleicons.org/sap/0FAAFF" alt="SAP logo" width="30" height="30" loading="lazy"> SAP ABAP</li>
+            </ul>
+            <span class="skill-card__bar"></span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         4. PROJECTS
+         ===================================================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">What I've built</p>
+          <h2 class="section__title">Featured <span class="grad-text">Projects</span></h2>
+        </header>
+
+        <div class="projects__grid">
+
+          <!-- Project 1 -->
+          <article class="project reveal">
+            <div class="project__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4Tv_RmbewymPZ0YpkbZ19IZRr01uMXUGl_mw6s2dsLw&s=10" alt="Illustration of an e-commerce storefront with product cards" loading="lazy" width="1200" height="700">
+              <span class="project__overlay"></span>
+            </div>
+            <div class="project__body">
+              <p class="project__num">01</p>
+              <h3>E-Commerce Website</h3>
+              <p>
+                A Python-based e-commerce web application where users browse products, view details,
+                add items to a cart and place orders. Includes product management, user authentication,
+                cart handling and order processing, backed by a database for users, products and orders.
+              </p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>Database</li>
+                <li>User Authentication</li>
+                <li>Cart &amp; Orders</li>
+              </ul>
+              <!-- Add a "View Project" button here once a real project URL is available -->
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project reveal">
+            <div class="project__media">
+              <img src="https://news.cuanschutz.edu/hubfs/DOM%20Low%20Wang%20Grand%20Rounds%20Hero%20Image%20-%2012.4.25.png" alt="Illustration of a smartwatch with a pulse line connected to a secure network" loading="lazy" width="1200" height="700">
+              <span class="project__overlay"></span>
+            </div>
+            <div class="project__body">
+              <p class="project__num">02</p>
+              <h3>Secure and Intelligent AIoT-Based Wearable System for Emotion-Adaptive Non-Invasive Diabetes Management</h3>
+              <p>
+                An intelligent wearable system that combines AI, IoT and wearable sensors for non-invasive
+                health monitoring. It analyses physiological and emotional data to give emotion-adaptive
+                recommendations and alerts, with a focus on secure data communication.
+              </p>
+              <ul class="tags">
+                <li>AI</li>
+                <li>IoT</li>
+                <li>Wearable Sensors</li>
+                <li>Secure Communication</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         5. CERTIFICATIONS
+         Click a card (or tap) to open a CSS-only preview using :target
+         ===================================================== -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Proof of learning</p>
+          <h2 class="section__title">Certi<span class="grad-text">fications</span></h2>
+        </header>
+
+        <div class="certs__grid">
+
+          <a href="#cert-1" class="cert reveal" aria-label="Preview Data Valley Embedded Systems certificate">
+            <div class="cert__img"><img src="images/certificate1.jpg" alt="Data Valley Embedded Systems internship certificate" loading="lazy"></div>
+            <div class="cert__body">
+              <h3>Embedded Systems</h3>
+              <p class="cert__org">Data Valley</p>
+              <p class="cert__meta">04 May 2026 &ndash; 30 Jun 2026</p>
+              <p class="cert__meta">ID: DV-7562464d</p>
+              <span class="cert__cta">Preview certificate</span>
+            </div>
+          </a>
+
+          <a href="#cert-2" class="cert reveal" aria-label="Preview NPTEL certificate">
+            <div class="cert__img"><img src="images/certificate2.jpg" alt="NPTEL Privacy and Security in Online Social Media certificate" loading="lazy"></div>
+            <div class="cert__body">
+              <h3>Privacy and Security in Online Social Media</h3>
+              <p class="cert__org">NPTEL</p>
+              <p class="cert__meta">July 2025 &ndash; October 2025</p>
+              <p class="cert__meta">Score: 52%</p>
+              <span class="cert__cta">Preview certificate</span>
+            </div>
+          </a>
+
+          <a href="#cert-3" class="cert reveal" aria-label="Preview SmartBridge AI/ML certificate">
+            <div class="cert__img"><img src="images/certificate3.jpg" alt="SmartBridge AI and Machine Learning certificate of completion" loading="lazy"></div>
+            <div class="cert__body">
+              <h3>AI / ML Virtual Internship</h3>
+              <p class="cert__org">SmartBridge &times; APSCHE</p>
+              <p class="cert__meta">2 months &middot; 120 hours &middot; 03 Aug 2026</p>
+              <p class="cert__meta">ID: VIP-AIML-2026-3692</p>
+              <span class="cert__cta">Preview certificate</span>
+            </div>
+          </a>
+
+          <a href="#cert-4" class="cert reveal" aria-label="Preview SAP certificate">
+            <div class="cert__img"><img src="images/certificate4.jpg" alt="SAP Certified Back-End Developer ABAP Cloud certificate" loading="lazy"></div>
+            <div class="cert__body">
+              <h3>SAP Certified Back-End Developer &ndash; ABAP Cloud</h3>
+              <p class="cert__org">SAP</p>
+              <p class="cert__meta">Issued 11 Oct 2026</p>
+              <p class="cert__meta">Credly verified badge</p>
+              <span class="cert__cta">Preview certificate</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- CSS-only lightboxes -->
+      <div id="cert-1" class="lightbox" role="dialog" aria-label="Data Valley certificate">
+        <a href="#certifications" class="lightbox__close" aria-label="Close preview">&times;</a>
+        <img src="images/certificate1.jpg" alt="Data Valley Embedded Systems internship certificate">
+      </div>
+      <div id="cert-2" class="lightbox" role="dialog" aria-label="NPTEL certificate">
+        <a href="#certifications" class="lightbox__close" aria-label="Close preview">&times;</a>
+        <img src="images/certificate2.jpg" alt="NPTEL Privacy and Security in Online Social Media certificate">
+      </div>
+      <div id="cert-3" class="lightbox" role="dialog" aria-label="SmartBridge certificate">
+        <a href="#certifications" class="lightbox__close" aria-label="Close preview">&times;</a>
+        <img src="images/certificate3.jpg" alt="SmartBridge AI and Machine Learning certificate">
+      </div>
+      <div id="cert-4" class="lightbox" role="dialog" aria-label="SAP certificate">
+        <a href="#certifications" class="lightbox__close" aria-label="Close preview">&times;</a>
+        <img src="images/certificate4.jpg" alt="SAP Certified Back-End Developer ABAP Cloud certificate">
+      </div>
+    </section>
+
+    <!-- =====================================================
+         6. CONTACT
+         ===================================================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Let's talk</p>
+          <h2 class="section__title">Get In <span class="grad-text">Touch</span></h2>
+        </header>
+
+        <div class="contact card reveal">
+          <div class="contact__intro">
+            <h3>Open to internships and entry-level software roles</h3>
+            <p>Recruiters and collaborators are welcome to reach out. I'll get back to you as soon as I can.</p>
+            <a href="mailto:sivareddy333999@gmail.com" class="btn btn--primary">Email Me</a>
+          </div>
+
+          <ul class="contact__list">
+            <li>
+              <span class="contact__icon"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg></span>
+              <div><small>Name</small><span>Chimala Siva Sankar Reddy</span></div>
+            </li>
+            <li>
+              <span class="contact__icon"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12zm0-9a3 3 0 110-6 3 3 0 010 6z"/></svg></span>
+              <div><small>Location</small><span>Podili, Andhra Pradesh, India</span></div>
+            </li>
+            <li>
+              <span class="contact__icon"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1.5 2.2v.3l7.5 5.2 7.5-5.2v-.3z"/></svg></span>
+              <div><small>Email</small><a href="mailto:sivareddy333999@gmail.com">sivareddy333999@gmail.com</a></div>
+            </li>
+            <li>
+              <span class="contact__icon"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-1 1.84-2.07 3.78-2.07 4.04 0 4.79 2.66 4.79 6.12V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg></span>
+              <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/ch-siva-sankar-6b6039354" target="_blank" rel="noopener">linkedin.com/in/ch-siva-sankar</a></div>
+            </li>
+            <li>
+              <span class="contact__icon"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg></span>
+              <!-- TODO: replace with your GitHub profile URL -->
+              <div><small>GitHub</small><a href="https://github.com/" target="_blank" rel="noopener">github.com/your-username</a></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       7. FOOTER
+       ===================================================== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#home" class="logo">SIVA<span>.</span></a>
+        <p>Chimala Siva Sankar Reddy</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <ul class="socials">
+        <li><a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub (placeholder)">
+          <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>
+        </a></li>
+        <li><a href="https://www.linkedin.com/in/ch-siva-sankar-6b6039354" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-1 1.84-2.07 3.78-2.07 4.04 0 4.79 2.66 4.79 6.12V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg>
+        </a></li>
+        <li><a href="mailto:sivareddy333999@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1.5 2.2v.3l7.5 5.2 7.5-5.2v-.3z"/></svg>
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; 2026 Chimala Siva Sankar Reddy. All rights reserved.</p>
+      <a href="#home" class="to-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+</body>
+</html>
