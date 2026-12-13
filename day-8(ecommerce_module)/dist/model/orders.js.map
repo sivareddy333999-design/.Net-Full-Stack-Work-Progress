@@ -1,0 +1,1 @@
+{"version":3,"file":"orders.js","sourceRoot":"","sources":["../../src/model/orders.ts"],"names":[],"mappings":"AACA,MAAM,OAAO,KAAK;IAEd,YAAsB,YAAsB;QACxC,IAAI,CAAC,YAAY,GAAC,YAAY,CAAC;IACnC,CAAC;IACD,QAAQ;QACJ,OAAO,IAAI,CAAC,YAAY,CAAC;IAC7B,CAAC;CAEJ"}

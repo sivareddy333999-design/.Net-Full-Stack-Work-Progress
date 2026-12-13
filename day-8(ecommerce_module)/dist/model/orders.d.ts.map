@@ -1,0 +1,1 @@
+{"version":3,"file":"orders.d.ts","sourceRoot":"","sources":["../../src/model/orders.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,SAAS,EAAE,MAAM,uBAAuB,CAAC;AAClD,qBAAa,KAAK;IACd,YAAY,EAAC,SAAS,CAAC;IACvB,SAAS,aAAa,YAAY,EAAC,SAAS,EAE3C;IACD,QAAQ,IAAG,SAAS,CAEnB;CAEJ"}

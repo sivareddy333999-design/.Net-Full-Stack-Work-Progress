@@ -1,0 +1,1 @@
+{"version":3,"file":"UserType.d.ts","sourceRoot":"","sources":["../../src/types/UserType.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,QAAQ;IACrB,IAAI,EAAC,MAAM,CAAC;IACZ,KAAK,CAAC,EAAC,MAAM,CAAC;IACd,QAAQ,CAAC,GAAG,EAAC,MAAM,CAAC;IACpB,QAAQ,CAAC,OAAO,EAAC,MAAM,CAAC;CAE3B"}
