@@ -1,0 +1,12 @@
+.navbar-brand {
+  font-size: 22px;
+}
+
+.nav-link {
+  cursor: pointer;
+}
+
+.nav-link.active {
+  color: #ffc107 !important;
+  font-weight: bold;
+}

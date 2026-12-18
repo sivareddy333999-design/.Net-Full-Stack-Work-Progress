@@ -1,0 +1,168 @@
+<div class="container mt-4">
+
+  <!-- Welcome -->
+  <div class="card bg-success text-white p-4 mb-4 shadow">
+
+    <h2>
+      Welcome, {{ user?.name }}!
+    </h2>
+
+    <p class="mb-0">
+      Welcome to your Employee Dashboard.
+    </p>
+
+  </div>
+
+  <!-- Employee Profile -->
+  <div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-dark text-white">
+
+      <h4 class="mb-0">
+        My Profile
+      </h4>
+
+    </div>
+
+    <div class="card-body">
+
+      <div class="row">
+
+        <div class="col-md-6">
+
+          <p>
+            <strong>Name:</strong>
+            {{ user?.name }}
+          </p>
+
+          <p>
+            <strong>Email:</strong>
+            {{ user?.email }}
+          </p>
+
+          <p>
+            <strong>Employee ID:</strong>
+            {{ employee.id }}
+          </p>
+
+        </div>
+
+        <div class="col-md-6">
+
+          <p>
+            <strong>Department:</strong>
+            {{ employee.department }}
+          </p>
+
+          <p>
+            <strong>Designation:</strong>
+            {{ employee.designation }}
+          </p>
+
+          <p>
+            <strong>Joining Date:</strong>
+            {{ employee.joiningDate }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Assigned Tasks -->
+  <div class="card shadow border-0">
+
+    <div class="card-header bg-dark text-white">
+
+      <h4 class="mb-0">
+        My Assigned Tasks
+      </h4>
+
+    </div>
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table class="table table-bordered table-hover text-center">
+
+          <thead class="table-primary">
+
+            <tr>
+
+              <th>Task ID</th>
+
+              <th>Task Name</th>
+
+              <th>Description</th>
+
+              <th>Status</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <!-- ngFor -->
+            <tr *ngFor="let task of tasks">
+
+              <td>{{ task.id }}</td>
+
+              <td>{{ task.title }}</td>
+
+              <td>{{ task.description }}</td>
+
+              <!-- ngSwitch -->
+              <td [ngSwitch]="task.status">
+
+                <span
+                  *ngSwitchCase="'Pending'"
+                  class="badge bg-danger">
+
+                  Pending
+
+                </span>
+
+                <span
+                  *ngSwitchCase="'In Progress'"
+                  class="badge bg-warning text-dark">
+
+                  In Progress
+
+                </span>
+
+                <span
+                  *ngSwitchCase="'Completed'"
+                  class="badge bg-success">
+
+                  Completed
+
+                </span>
+
+                <span
+                  *ngSwitchDefault
+                  class="badge bg-secondary">
+
+                  Unknown
+
+                </span>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

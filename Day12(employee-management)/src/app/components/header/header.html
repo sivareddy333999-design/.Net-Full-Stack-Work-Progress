@@ -1,0 +1,60 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+  <div class="container">
+
+    <a class="navbar-brand fw-bold" routerLink="/">
+      Employee Management
+    </a>
+
+    <div class="navbar-nav ms-auto">
+
+      <!-- Admin Navigation -->
+      <ng-container *ngIf="user?.role === 'ADMIN'">
+
+        <a class="nav-link"
+           routerLink="/admin/dashboard"
+           routerLinkActive="active">
+          Admin Dashboard
+        </a>
+
+        <a class="nav-link"
+           routerLink="/admin/employees"
+           routerLinkActive="active">
+          Employees
+        </a>
+
+      </ng-container>
+
+      <!-- Employee Navigation -->
+      <ng-container *ngIf="user?.role === 'EMPLOYEE'">
+
+        <a class="nav-link"
+           routerLink="/employee/dashboard"
+           routerLinkActive="active">
+          Employee Dashboard
+        </a>
+
+      </ng-container>
+
+      <!-- Login Button -->
+      <a *ngIf="!user"
+         class="nav-link"
+         routerLink="/login">
+        Login
+      </a>
+
+      <!-- Logout Button -->
+      <button
+        *ngIf="user"
+        class="btn btn-danger btn-sm ms-3"
+        (click)="logout()">
+
+        Logout
+
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>

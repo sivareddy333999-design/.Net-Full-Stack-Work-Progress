@@ -1,0 +1,11 @@
+table {
+  vertical-align: middle;
+}
+
+th {
+  white-space: nowrap;
+}
+
+td {
+  font-size: 14px;
+}

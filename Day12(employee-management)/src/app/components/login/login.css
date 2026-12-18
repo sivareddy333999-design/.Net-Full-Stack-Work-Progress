@@ -1,0 +1,15 @@
+.login-container {
+  min-height: 75vh;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0;
+}
+
+.form-control {
+  padding: 11px;
+}

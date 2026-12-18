@@ -1,0 +1,60 @@
+<div class="container mt-4">
+
+  <!-- Welcome Message -->
+  <div class="card bg-primary text-white p-4 mb-4 shadow">
+
+    <h2>
+      Welcome Admin, {{ user?.name }}!
+    </h2>
+
+    <p class="mb-0">
+      Manage your employees from this dashboard.
+    </p>
+
+  </div>
+
+  <!-- Total Employees -->
+  <div class="row mb-4">
+
+    <div class="col-md-4">
+
+      <div class="card shadow border-0">
+
+        <div class="card-body text-center">
+
+          <h5 class="text-muted">
+            Total Employees
+          </h5>
+
+          <h1 class="text-primary fw-bold">
+            {{ employees.length }}
+          </h1>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Employee List -->
+  <div class="card shadow border-0">
+
+    <div class="card-header bg-dark text-white">
+
+      <h4 class="mb-0">
+        Employee Management
+      </h4>
+
+    </div>
+
+    <div class="card-body">
+
+      <app-employee-list></app-employee-list>
+
+    </div>
+
+  </div>
+
+</div>

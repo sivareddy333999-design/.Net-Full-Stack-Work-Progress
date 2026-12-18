@@ -1,0 +1,11 @@
+.unauthorized-container {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  max-width: 550px;
+  margin: auto;
+}
