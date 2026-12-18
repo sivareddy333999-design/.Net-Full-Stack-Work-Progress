@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
-
+import { Contact } from './contact/contact';
+import { Footer } from './footer/footer';
 import { Header } from './header/header';
 import { Home } from './home/home';
-import { Footer } from './footer/footer';
+import { RouterOutlet, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [Header, Home, Footer],
+  imports: [RouterOutlet,RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
