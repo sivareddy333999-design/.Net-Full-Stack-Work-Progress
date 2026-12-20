@@ -1,0 +1,158 @@
+
+.movie-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+}
+
+/* Poster */
+.poster-container {
+  width: 100%;
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  background: #202536;
+}
+
+.movie-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.poster-fallback {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+.poster-fallback span {
+  font-size: 55px;
+}
+
+.poster-fallback p {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* Badges */
+.discount-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #dc3545;
+  color: white;
+  padding: 7px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.rating-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ffc107;
+  color: #222;
+  padding: 7px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* Movie details */
+.card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.movie-tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.movie-description {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 63px;
+}
+
+.movie-info p {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.price-section {
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.original-price {
+  margin-bottom: 5px;
+  color: #777;
+  font-size: 14px;
+}
+
+.discount-price {
+  color: #198754;
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+.timing-section {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.timing-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.timing-badge {
+  background: #e9ecef;
+  color: #333;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.btn {
+  margin-top: auto;
+  padding: 10px;
+  font-weight: 600;
+}
+
+@media (max-width: 576px) {
+  .poster-container {
+    height: 260px;
+  }
+}
