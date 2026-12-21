@@ -1,0 +1,143 @@
+
+<div class="container py-4">
+
+  @if (loading) {
+
+    <div class="text-center my-5">
+
+      <div class="spinner-border text-primary"></div>
+
+      <p class="mt-2">Loading show details...</p>
+
+    </div>
+
+  }
+
+  @if (errorMessage) {
+
+    <div class="alert alert-danger">
+      {{ errorMessage }}
+
+      <a routerLink="/shows" class="alert-link ms-2">
+        Back to Shows
+      </a>
+    </div>
+
+  }
+
+  @if (show && !loading) {
+
+    <div class="row g-4">
+
+      <!-- Show Image -->
+      <div class="col-md-4">
+
+        <img
+          [src]="show.image?.original || show.image?.medium || 'https://placehold.co/400x550?text=No+Image'"
+          [alt]="show.name"
+          class="img-fluid rounded shadow details-image">
+
+      </div>
+
+      <!-- Show Information -->
+      <div class="col-md-8">
+
+        <h2 class="fw-bold mb-3">
+          {{ show.name }}
+        </h2>
+
+        <div class="mb-3">
+
+          <span class="badge bg-success me-2">
+            {{ show.status | showStatus }}
+          </span>
+
+          <span class="badge bg-secondary">
+            {{ show.language || 'Language Unknown' }}
+          </span>
+
+        </div>
+
+        <h5>About the Show</h5>
+
+        <p class="description">
+          {{ show.summary | shortDescription:2000 }}
+        </p>
+
+        <hr>
+
+        <p>
+          <strong>Genres:</strong>
+          {{ show.genres | genreFormat }}
+        </p>
+
+        <p>
+          <strong>Rating:</strong>
+          {{ show.rating?.average ?? null | ratingStatus }}
+        </p>
+
+        <p>
+          <strong>Runtime:</strong>
+          {{ show.runtime | runtimeFormat }}
+        </p>
+
+        <p>
+          <strong>Premiered:</strong>
+
+          @if (show.premiered) {
+            {{ show.premiered | date:'dd MMMM yyyy' }}
+          } @else {
+            Not Available
+          }
+
+        </p>
+
+        <p>
+          <strong>Official Website:</strong>
+
+          @if (show.officialSite) {
+
+            <a
+              [href]="show.officialSite"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              Visit Website
+
+            </a>
+
+          } @else {
+
+            Not Available
+
+          }
+
+        </p>
+
+        <div class="mt-4">
+
+          <a
+            [routerLink]="['/shows', show.id, 'episodes']"
+            class="btn btn-primary me-2">
+
+            View Episodes
+
+          </a>
+
+          <a
+            routerLink="/shows"
+            class="btn btn-outline-secondary">
+
+            Back to Shows
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

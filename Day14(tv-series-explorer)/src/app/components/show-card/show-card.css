@@ -1,0 +1,30 @@
+
+.show-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.show-card:hover {
+  transform: translateY(-5px);
+}
+
+.show-image {
+  height: 280px;
+  object-fit: cover;
+}
+
+.card-title {
+  color: #26344a;
+}
+
+.card-body p {
+  font-size: 14px;
+}
+
+@media (max-width: 576px) {
+  .show-image {
+    height: 220px;
+  }
+}

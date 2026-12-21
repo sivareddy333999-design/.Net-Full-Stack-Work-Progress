@@ -1,0 +1,37 @@
+
+.episode-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.episode-card:hover {
+  transform: translateY(-5px);
+}
+
+.episode-image {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.card-title {
+  color: #25344a;
+}
+
+.episode-description {
+  color: #666;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.form-label {
+  font-size: 15px;
+}
+
+@media (max-width: 576px) {
+  .episode-image {
+    height: 190px;
+  }
+}

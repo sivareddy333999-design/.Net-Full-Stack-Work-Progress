@@ -1,0 +1,179 @@
+
+<div class="container py-4">
+
+  <div class="text-center mb-4">
+
+    <h2 class="fw-bold">TV Show Episodes</h2>
+
+    <p class="text-muted">
+      Explore all episodes and seasons of this series.
+    </p>
+
+  </div>
+
+  <!-- Season Filter -->
+  <div class="row mb-4">
+
+    <div class="col-md-4 mx-auto">
+
+      <label class="form-label fw-bold">
+        Select Season
+      </label>
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedSeason"
+        (change)="filterBySeason()">
+
+        <option value="">All Seasons</option>
+
+        @for (season of seasons; track season) {
+
+          <option [value]="season">
+            Season {{ season }}
+          </option>
+
+        }
+
+      </select>
+
+    </div>
+
+  </div>
+
+  <!-- Loading -->
+  @if (loading) {
+
+    <div class="text-center my-5">
+
+      <div class="spinner-border text-primary"></div>
+
+      <p class="mt-2">
+        Loading episodes...
+      </p>
+
+    </div>
+
+  }
+
+  <!-- Error -->
+  @if (errorMessage) {
+
+    <div class="alert alert-danger text-center">
+
+      {{ errorMessage }}
+
+      <button
+        class="btn btn-sm btn-danger ms-2"
+        (click)="loadEpisodes()">
+
+        Retry
+
+      </button>
+
+    </div>
+
+  }
+
+  <!-- Episode Cards -->
+  @if (!loading && !errorMessage) {
+
+    <h5 class="mb-3">
+
+      Total Episodes:
+
+      <span class="badge bg-primary">
+        {{ filteredEpisodes.length }}
+      </span>
+
+    </h5>
+
+    @if (filteredEpisodes.length > 0) {
+
+      <div class="row g-4">
+
+        @for (episode of filteredEpisodes; track episode.id) {
+
+          <div class="col-md-6 col-lg-4">
+
+            <div class="card episode-card h-100 shadow-sm">
+
+              <img
+                [src]="episode.image?.medium || 'https://placehold.co/400x220?text=Episode+Image'"
+                [alt]="episode.name"
+                class="card-img-top episode-image">
+
+              <div class="card-body">
+
+                <h5 class="card-title fw-bold">
+                  {{ episode.name }}
+                </h5>
+
+                <span class="badge bg-primary me-2">
+                  Season {{ episode.season }}
+                </span>
+
+                <span class="badge bg-secondary">
+                  Episode {{ episode.number ?? 'N/A' }}
+                </span>
+
+                <hr>
+
+                <p>
+                  <strong>Runtime:</strong>
+                  {{ episode.runtime | runtimeFormat }}
+                </p>
+
+                <p>
+                  <strong>Air Date:</strong>
+
+                  @if (episode.airdate) {
+                    {{ episode.airdate | date:'dd MMM yyyy' }}
+                  } @else {
+                    Not Available
+                  }
+
+                </p>
+
+                <p class="episode-description">
+
+                  {{ episode.summary | shortDescription:150 }}
+
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="alert alert-warning text-center">
+
+        No Episodes Found.
+
+      </div>
+
+    }
+
+  }
+
+  <!-- Back Button -->
+  <div class="text-center mt-4">
+
+    <a
+      [routerLink]="['/shows', showId]"
+      class="btn btn-outline-primary">
+
+      Back to Show Details
+
+    </a>
+
+  </div>
+
+</div>
