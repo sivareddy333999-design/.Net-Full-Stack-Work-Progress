@@ -1,0 +1,80 @@
+﻿<section class="hero">
+  <div class="container">
+    <div class="intro">
+      <p class="eyebrow"><i class="bi bi-heart-pulse"></i> Welcome to {{ name }}</p>
+      <h1>Your Health,<br /><span>Our Priority</span></h1>
+      <p class="lead">
+        Find the right specialist and book your visit at CarePlus in a few simple steps.
+      </p>
+      <!-- Event binding calls Angular Router -->
+      <div class="d-flex gap-3 flex-wrap align-items-center">
+        <button class="btn btn-primary" (click)="book()">
+          <i class="bi bi-calendar2-plus"></i> Book Appointment
+        </button>
+        <a routerLink="/home" fragment="departments"
+          >Our departments <i class="bi bi-arrow-down"></i
+        ></a>
+      </div>
+    </div>
+    <div class="photo">
+      <!-- Property binding sets the local image URL -->
+      @if (team) {
+        <img [src]="team" alt="CarePlus doctors and nurse" (error)="team = ''" />
+      } @else {
+        <i class="bi bi-hospital"></i>
+      }
+      <div class="hours">
+        <i class="tile bi bi-clock"></i>
+        <div>Clinic hours<small>Mon – Sat · 9 am – 6 pm</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container block text-center" id="departments">
+  <p class="eyebrow">Our departments</p>
+  <h2>Choose your speciality</h2>
+  <div class="specialities">
+    @for (d of departments; track d.name) {
+      <button class="card" (click)="book(d.name)">
+        <i class="tile bi bi-{{ d.icon }}"></i>{{ d.name
+        }}<small>Book a visit <i class="bi bi-arrow-right"></i></small>
+      </button>
+    }
+  </div>
+</section>
+<section class="bg-white">
+  <div class="container block row mx-auto align-items-center gy-4">
+    <div class="col-md-6">
+      @if (building) {
+        <img
+          loading="lazy"
+          [src]="building"
+          alt="CarePlus hospital entrance"
+          (error)="building = ''"
+        />
+      } @else {
+        <i class="tile bi bi-hospital"></i>
+      }
+    </div>
+    <div class="col-md-6 ps-md-5">
+      <p class="eyebrow">About our hospital</p>
+      <h2>CarePlus in Hyderabad</h2>
+      <p>Our ten doctors provide routine consultations and specialist care under one roof.</p>
+      <h3>Why choose us?</h3>
+      <p>
+        Choose your own doctor, see confirmation immediately and manage your visits from one page.
+      </p>
+      <i class="bi bi-telephone"></i> +91 00000 00000 · Demo contact
+    </div>
+  </div>
+</section>
+<section class="container block text-center">
+  <h2>How to book an appointment</h2>
+  <div class="row gy-3">
+    @for (step of steps; track step) {
+      <div class="col-md-4">
+        <b class="tile me-2">{{ $index + 1 }}</b>{{ step }}
+      </div>
+    }
+  </div>
+</section>

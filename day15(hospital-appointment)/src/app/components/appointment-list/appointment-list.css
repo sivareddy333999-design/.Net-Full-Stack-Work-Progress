@@ -1,0 +1,13 @@
+.empty {
+  text-align: center;
+  padding: 48px 8px;
+  background: #f5fafe;
+  border-radius: 14px;
+}
+.empty i {
+  font-size: 2.8rem;
+  color: var(--teal);
+}
+h3 {
+  margin: 14px 0 6px;
+}

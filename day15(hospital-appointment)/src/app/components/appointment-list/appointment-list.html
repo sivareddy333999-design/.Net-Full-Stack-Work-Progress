@@ -1,0 +1,42 @@
+<section class="card panel">
+  @let results = matches;
+  <h2>Appointment history</h2>
+  <div class="row g-2 mt-1">
+    <div class="col-sm-6">
+      <input
+        class="form-control"
+        type="search"
+        aria-label="Search by patient name"
+        placeholder="Search patient name"
+        [(ngModel)]="search"
+      />
+    </div>
+    <div class="col-sm-6">
+      <select aria-label="Filter by department" class="form-select" [(ngModel)]="department">
+        <option value="">All Departments</option>
+        @for (d of departments; track d.name) {
+          <option>{{ d.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  <div class="d-flex justify-content-between align-items-center my-2">
+    <small aria-live="polite">{{ results.length }} matching appointments</small
+    ><button class="btn btn-link" (click)="clearFilters()">Clear Filters</button>
+  </div>
+  <div class="d-grid gap-3">
+    @for (item of results; track item.id) {
+      <app-appointment-card [appointment]="item" (cancel)="cancel.emit($event)" />
+    } @empty {
+      <div class="empty">
+        <i class="bi bi-calendar2-heart"></i>
+        <h3>No Appointments Found</h3>
+        {{
+          appointments.length
+            ? 'Try another name or department.'
+            : 'Your booked visits will appear here.'
+        }}
+      </div>
+    }
+  </div>
+</section>

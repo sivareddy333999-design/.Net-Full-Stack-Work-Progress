@@ -1,0 +1,92 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+:root {
+  --blue: #0f4c81;
+  --teal: #0891b2;
+  --ink: #102f50;
+}
+body {
+  background: #f1f5f9;
+  color: #485f74;
+  font-family: Inter, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.container {
+  max-width: 1180px;
+  padding-inline: 20px;
+}
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font-weight: 730;
+  letter-spacing: -0.03em;
+}
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.35rem);
+}
+h2 {
+  font-size: 1.45rem;
+}
+h3 {
+  font-size: 1.08rem;
+}
+.btn {
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.72rem 1.1rem;
+}
+.btn-primary {
+  --bs-btn-bg: var(--blue);
+  --bs-btn-border-color: var(--blue);
+  --bs-btn-hover-bg: #083962;
+  --bs-btn-hover-border-color: #083962;
+}
+.btn i {
+  margin-right: 0.4rem;
+}
+.btn-link {
+  color: var(--blue);
+  font-size: 0.9rem;
+  padding: 0.4rem;
+}
+.card {
+  border: 1px solid #dfe8ef;
+  border-radius: 18px;
+  box-shadow: 0 5px 18px #17385608;
+  color: inherit;
+}
+.panel {
+  padding: clamp(16px, 2vw, 28px);
+}
+.form-control,
+.form-select {
+  border-radius: 9px;
+  border-color: #cddbe5;
+  min-height: 44px;
+  font-size: 1rem;
+  min-width: 0;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #08788f;
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+.tile {
+  display: inline-grid;
+  place-items: center;
+  background: #e2f6fa;
+  color: #087e97;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  font-size: 1.45rem;
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,28 @@
+<div class="container py-5">
+  <p class="eyebrow">CarePlus · Patient services</p>
+  <h1>Appointments</h1>
+  <p>Use fictional details only. Refreshing the page clears all bookings.</p>
+  @if (message) {
+    <div class="alert alert-success alert-dismissible" role="status">
+      {{ message }}<button aria-label="Dismiss" class="btn-close" (click)="message = ''"></button>
+    </div>
+  }
+  <app-appointment-summary [appointments]="appointments" />
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <section class="card panel" id="booking">
+        <h2>Book an appointment</h2>
+        <div class="actions">
+          <button class="btn btn-link" (click)="form.focusPatientName()">Focus Patient Name</button
+          ><button class="btn btn-link" (click)="form.resetAppointmentForm()">
+            Clear Appointment Form
+          </button>
+        </div>
+        <app-appointment-form [initialDepartment]="department" (booked)="add($event)" />
+      </section>
+    </div>
+    <div class="col-lg-5">
+      <app-appointment-list [appointments]="appointments" (cancel)="cancel($event)" />
+    </div>
+  </div>
+</div>

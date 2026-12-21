@@ -1,0 +1,38 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-decoration: none;
+  color: var(--blue);
+}
+.brand i {
+  font-size: 2.45rem;
+  color: var(--teal);
+}
+small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+nav {
+  padding: 17px 0;
+  border-bottom: 1px solid #dde8ef;
+}
+.nav-link {
+  font-weight: 600;
+  color: #42566c;
+}
+.nav-link.active {
+  color: var(--blue);
+  box-shadow: inset 0 -3px var(--teal);
+}
+@media (max-width: 991px) {
+  .navbar-nav {
+    padding-top: 1rem;
+    gap: 10px;
+  }
+}

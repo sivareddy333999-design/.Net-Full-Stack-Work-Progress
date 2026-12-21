@@ -1,0 +1,14 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e2eaf1;
+  padding-bottom: 10px;
+}
+.btn-link {
+  padding-left: 0;
+}
+#booking {
+  scroll-margin-top: 20px;
+}

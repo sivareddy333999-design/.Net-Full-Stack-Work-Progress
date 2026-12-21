@@ -1,0 +1,18 @@
+<section aria-label="Appointment summary">
+  @for (
+    stat of [
+      { label: 'Total', icon: 'calendar2-week', count: appointments.length },
+      { label: 'Confirmed', icon: 'check-circle', count: confirmed },
+      { label: 'Cancelled', icon: 'x-circle', count: cancelled },
+    ];
+    track stat.label
+  ) {
+    <div class="card">
+      <i class="tile bi bi-{{ stat.icon }}"></i>
+      <div>
+        <strong>{{ stat.count }}</strong
+        >{{ stat.label }} <span class="d-none d-md-inline">Appointments</span>
+      </div>
+    </div>
+  }
+</section>

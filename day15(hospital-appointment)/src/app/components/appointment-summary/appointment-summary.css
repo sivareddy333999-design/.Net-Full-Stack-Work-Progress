@@ -1,0 +1,43 @@
+section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+.card {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+strong {
+  display: block;
+  font-size: 1.7rem;
+  color: var(--ink);
+}
+.card:nth-child(2) i {
+  background: #dcfce7;
+  color: #15803d;
+}
+.card:last-child i {
+  background: #ffe5e7;
+  color: #be263c;
+}
+@media (max-width: 767px) {
+  section {
+    gap: 6px;
+  }
+  .card {
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 1px;
+    gap: 0;
+    font-size: 0.74rem;
+  }
+  .tile {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+}
