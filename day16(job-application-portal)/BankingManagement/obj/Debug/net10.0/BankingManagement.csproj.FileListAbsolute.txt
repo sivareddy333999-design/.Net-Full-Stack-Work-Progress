@@ -1,0 +1,15 @@
+E:\.netfullstack\job-application-portal\BankingManagement\bin\Debug\net10.0\BankingManagement.exe
+E:\.netfullstack\job-application-portal\BankingManagement\bin\Debug\net10.0\BankingManagement.deps.json
+E:\.netfullstack\job-application-portal\BankingManagement\bin\Debug\net10.0\BankingManagement.runtimeconfig.json
+E:\.netfullstack\job-application-portal\BankingManagement\bin\Debug\net10.0\BankingManagement.dll
+E:\.netfullstack\job-application-portal\BankingManagement\bin\Debug\net10.0\BankingManagement.pdb
+E:\.netfullstack\job-application-portal\BankingManagement\obj\Debug\net10.0\BankingManagement.GeneratedMSBuildEditorConfig.editorconfig
+E:\.netfullstack\job-application-portal\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfoInputs.cache
+E:\.netfullstack\job-application-portal\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfo.cs
+E:\.netfullstack\job-application-portal\BankingManagement\obj\Debug\net10.0\BankingManagement.csproj.CoreCompileInputs.cache
+E:\.netfullstack\job-application-portal\BankingManagement\obj\Debug\net10.0\BankingManagement.sourcelink.json
+E:\.netfullstack\job-application-portal\BankingManagement\obj\Debug\net10.0\BankingManagement.dll
+E:\.netfullstack\job-application-portal\BankingManagement\obj\Debug\net10.0\refint\BankingManagement.dll
+E:\.netfullstack\job-application-portal\BankingManagement\obj\Debug\net10.0\BankingManagement.pdb
+E:\.netfullstack\job-application-portal\BankingManagement\obj\Debug\net10.0\BankingManagement.genruntimeconfig.cache
+E:\.netfullstack\job-application-portal\BankingManagement\obj\Debug\net10.0\ref\BankingManagement.dll
