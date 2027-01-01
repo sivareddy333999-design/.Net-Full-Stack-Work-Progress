@@ -1,0 +1,384 @@
+<h1>Job application</h1>
+@if (saved()) {
+  <div role="status" class="alert alert-success">
+    Application submitted successfully.
+    <a [routerLink]="['/applications', saved()]">View details</a>
+  </div>
+}
+<p>All fields are required unless marked optional. Use fictional data and a practice password.</p>
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <button class="btn btn-outline-primary" (click)="sample()">Load Sample Application</button
+  ><button class="btn btn-outline-primary" (click)="patch()">Update Personal Information</button
+  ><button class="btn btn-outline-secondary" (click)="reset()">Reset Form</button>
+</div>
+<p>
+  Sample data leaves passwords and consent blank. Updating personal information changes the address
+  to Pune.
+</p>
+<label for="progress">{{ completed }} of 6 sections valid</label
+><progress id="progress" class="w-100" max="6" [value]="completed"></progress>
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <section class="card" formGroupName="personalInformation">
+    <h2>Personal information</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="fullName">Full name</label
+        ><input
+          id="fullName"
+          formControlName="fullName"
+          class="form-control"
+          type="text"
+        /><app-feedback [field]="personal.fullName" label="Full name" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="email">Email (Gmail, Outlook or Yahoo .com)</label
+        ><input id="email" formControlName="email" class="form-control" type="email" /><app-feedback
+          [field]="personal.email"
+          label="Email (Gmail, Outlook or Yahoo .com)"
+        />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="phone">Phone number</label
+        ><input
+          id="phone"
+          formControlName="phone"
+          class="form-control"
+          type="tel"
+          inputmode="numeric"
+        /><app-feedback [field]="personal.phone" label="Phone number" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="dateOfBirth">Date of birth</label
+        ><input
+          id="dateOfBirth"
+          formControlName="dateOfBirth"
+          class="form-control"
+          type="date"
+        /><app-feedback [field]="personal.dateOfBirth" label="Date of birth" />
+      </div>
+      <div class="col-12">
+        <fieldset>
+          <legend class="form-label fs-6">Gender</legend>
+          @for (option of genders; track option) {
+            <label class="form-check form-check-inline"
+              ><input
+                class="form-check-input"
+                type="radio"
+                formControlName="gender"
+                [value]="option"
+              />{{ option }}</label
+            >
+          }
+        </fieldset>
+        <app-feedback [field]="personal.gender" label="Gender" />
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="address">Address</label
+        ><textarea id="address" formControlName="address" class="form-control"></textarea
+        ><app-feedback [field]="personal.address" label="Address" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="city">City</label
+        ><input id="city" formControlName="city" class="form-control" type="text" /><app-feedback
+          [field]="personal.city"
+          label="City"
+        />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="pinCode">PIN code</label
+        ><input
+          id="pinCode"
+          formControlName="pinCode"
+          class="form-control"
+          type="text"
+          inputmode="numeric"
+        /><app-feedback [field]="personal.pinCode" label="PIN code" />
+      </div>
+    </div>
+  </section>
+  <section class="card" formGroupName="educationalInformation">
+    <h2>Educational information</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="qualification">Qualification</label
+        ><select id="qualification" formControlName="qualification" class="form-select">
+          <option value="">Select an option</option>
+          @for (option of qualifications; track option) {
+            <option>{{ option }}</option>
+          }</select
+        ><app-feedback [field]="education.qualification" label="Qualification" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="specialization">Specialization</label
+        ><input
+          id="specialization"
+          formControlName="specialization"
+          class="form-control"
+          type="text"
+        /><app-feedback [field]="education.specialization" label="Specialization" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="collegeName">College name</label
+        ><input
+          id="collegeName"
+          formControlName="collegeName"
+          class="form-control"
+          type="text"
+        /><app-feedback [field]="education.collegeName" label="College name" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="graduationYear">Graduation year</label
+        ><input
+          id="graduationYear"
+          formControlName="graduationYear"
+          class="form-control"
+          type="number"
+          step="any"
+        /><app-feedback [field]="education.graduationYear" label="Graduation year" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="percentage">Percentage</label
+        ><input
+          id="percentage"
+          formControlName="percentage"
+          class="form-control"
+          type="number"
+          step="any"
+        /><app-feedback [field]="education.percentage" label="Percentage" />
+      </div>
+    </div>
+  </section>
+  <section class="card" formGroupName="professionalInformation">
+    <h2>Professional information</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="jobRole">Job role</label
+        ><select id="jobRole" formControlName="jobRole" class="form-select">
+          <option value="">Select an option</option>
+          @for (option of roles; track option) {
+            <option>{{ option }}</option>
+          }</select
+        ><app-feedback [field]="work.jobRole" label="Job role" />
+      </div>
+      <div class="col-12">
+        <fieldset>
+          <legend class="form-label fs-6">Experience type</legend>
+          @for (option of types; track option) {
+            <label class="form-check form-check-inline"
+              ><input
+                class="form-check-input"
+                type="radio"
+                formControlName="experienceType"
+                [value]="option"
+              />{{ option }}</label
+            >
+          }
+        </fieldset>
+        <app-feedback [field]="work.experienceType" label="Experience type" />
+      </div>
+      @if (work.experienceType.value === 'Experienced') {
+        <div class="col-md-6">
+          <label class="form-label" for="yearsOfExperience">Years of experience</label
+          ><input
+            id="yearsOfExperience"
+            formControlName="yearsOfExperience"
+            class="form-control"
+            type="number"
+            step="any"
+          /><app-feedback [field]="work.yearsOfExperience" label="Years of experience" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="previousCompany">Previous company</label
+          ><input
+            id="previousCompany"
+            formControlName="previousCompany"
+            class="form-control"
+            type="text"
+          /><app-feedback [field]="work.previousCompany" label="Previous company" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="noticePeriod">Notice period</label
+          ><input
+            id="noticePeriod"
+            formControlName="noticePeriod"
+            class="form-control"
+            type="text"
+          /><app-feedback [field]="work.noticePeriod" label="Notice period" />
+        </div>
+      }
+      <div class="col-md-6">
+        <label class="form-label" for="expectedSalary">Expected salary (INR)</label>
+        <div class="input-group">
+          <span class="input-group-text">₹</span
+          ><input
+            id="expectedSalary"
+            formControlName="expectedSalary"
+            class="form-control"
+            type="number"
+            step="any"
+          />
+        </div>
+        <app-feedback [field]="work.expectedSalary" label="Expected salary (INR)" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="preferredLocation">Preferred location</label
+        ><input
+          id="preferredLocation"
+          formControlName="preferredLocation"
+          class="form-control"
+          type="text"
+        /><app-feedback [field]="work.preferredLocation" label="Preferred location" />
+      </div>
+    </div>
+  </section>
+  <section class="card" formArrayName="skills">
+    <h2>Technical skills (1–10)</h2>
+    @for (row of skills.controls; track row; let i = $index) {
+      <div class="row g-3 mb-3" [formGroupName]="i">
+        <div class="col-md-6">
+          <label class="form-label" for="skillName{{ i }}">Skill name</label
+          ><input
+            id="skillName{{ i }}"
+            formControlName="skillName"
+            class="form-control"
+            type="text"
+          /><app-feedback [field]="row.controls.skillName" label="Skill name" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="proficiency{{ i }}">Proficiency level</label
+          ><select id="proficiency{{ i }}" formControlName="proficiency" class="form-select">
+            <option value="">Select an option</option>
+            @for (option of levels; track option) {
+              <option>{{ option }}</option>
+            }</select
+          ><app-feedback [field]="row.controls.proficiency" label="Proficiency level" />
+        </div>
+        <div>
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-danger"
+            [disabled]="skills.length === 1"
+            (click)="removeSkill(i)"
+          >
+            Remove skill
+          </button>
+        </div>
+      </div>
+    }
+    <app-feedback [field]="skills" />
+    <div>
+      <button
+        type="button"
+        class="btn btn-outline-primary"
+        [disabled]="skills.length >= 10"
+        (click)="addSkill()"
+      >
+        Add Skill
+      </button>
+    </div>
+  </section>
+  <section class="card" formArrayName="projects">
+    <h2>Projects (optional)</h2>
+    @for (row of projects.controls; track row; let i = $index) {
+      <div class="row g-3 mb-3" [formGroupName]="i">
+        <div class="col-md-6">
+          <label class="form-label" for="title{{ i }}">Project title</label
+          ><input
+            id="title{{ i }}"
+            formControlName="title"
+            class="form-control"
+            type="text"
+          /><app-feedback [field]="row.controls.title" label="Project title" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="technologies{{ i }}">Technologies used</label
+          ><input
+            id="technologies{{ i }}"
+            formControlName="technologies"
+            class="form-control"
+            type="text"
+          /><app-feedback [field]="row.controls.technologies" label="Technologies used" />
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="description{{ i }}">Project description</label
+          ><textarea
+            id="description{{ i }}"
+            formControlName="description"
+            class="form-control"
+          ></textarea
+          ><app-feedback [field]="row.controls.description" label="Project description" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="githubUrl{{ i }}">GitHub repository URL (optional)</label
+          ><input
+            id="githubUrl{{ i }}"
+            formControlName="githubUrl"
+            class="form-control"
+            type="url"
+          /><app-feedback
+            [field]="row.controls.githubUrl"
+            label="GitHub repository URL (optional)"
+          />
+        </div>
+        <div>
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="removeProject(i)">
+            Remove project
+          </button>
+        </div>
+      </div>
+    }
+    <div>
+      <button type="button" class="btn btn-outline-primary" (click)="addProject()">
+        Add Project
+      </button>
+    </div>
+  </section>
+  <section class="card" formGroupName="accountInformation">
+    <h2>Account information</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="username">Username</label
+        ><input
+          id="username"
+          formControlName="username"
+          class="form-control"
+          type="text"
+        /><app-feedback [field]="account.username" label="Username" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="password">Password</label
+        ><input
+          id="password"
+          formControlName="password"
+          class="form-control"
+          type="password"
+          autocomplete="new-password"
+        /><app-feedback [field]="account.password" label="Password" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="confirmPassword">Confirm password</label
+        ><input
+          id="confirmPassword"
+          formControlName="confirmPassword"
+          class="form-control"
+          type="password"
+          autocomplete="new-password"
+        /><app-feedback [field]="account.confirmPassword" label="Confirm password" />
+      </div>
+      <div>
+        <label class="form-check"
+          ><input class="form-check-input" type="checkbox" formControlName="terms" />I accept the
+          Terms and Conditions for this practice application.</label
+        ><app-feedback [field]="account.terms" label="Consent" />
+      </div>
+    </div>
+  </section>
+  <p class="small">
+    Form status · {{ form.valid ? 'Valid' : 'Invalid' }} ·
+    {{ form.untouched ? 'Untouched' : 'Touched' }} · {{ form.pristine ? 'Pristine' : 'Dirty' }} ·
+    {{ skills.length }} skill(s) · {{ projects.length }} project(s)
+  </p>
+  <button class="btn btn-primary btn-lg" type="submit" [disabled]="form.invalid">
+    Submit application
+  </button>
+</form>
